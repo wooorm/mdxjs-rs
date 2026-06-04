@@ -247,7 +247,7 @@ pub fn mdast_util_to_hast(mdast: &mdast::Node) -> hast::Node {
                 tag_name: "li".into(),
                 properties: vec![(
                     "id".into(),
-                    hast::PropertyValue::String(format!("#fn-{}", safe_id)),
+                    hast::PropertyValue::String(format!("fn-{}", safe_id)),
                 )],
                 children: wrap(content, true),
                 position: None,
@@ -1565,7 +1565,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -1805,7 +1805,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -2115,7 +2115,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -2183,7 +2183,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-c".into()),
+                                            hast::PropertyValue::String("fn-c".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -2375,7 +2375,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -2565,7 +2565,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
@@ -2793,7 +2793,7 @@ mod tests {
                                         tag_name: "li".into(),
                                         properties: vec![(
                                             "id".into(),
-                                            hast::PropertyValue::String("#fn-a".into()),
+                                            hast::PropertyValue::String("fn-a".into()),
                                         )],
                                         children: vec![
                                             hast::Node::Text(hast::Text {
