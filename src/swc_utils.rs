@@ -545,7 +545,7 @@ pub enum JsxName<'a> {
 }
 
 /// Parse a JavaScript member expression or name.
-pub fn parse_js_name(name: &str) -> JsName {
+pub fn parse_js_name(name: &str) -> JsName<'_> {
     let bytes = name.as_bytes();
     let mut index = 0;
     let mut start = 0;
@@ -572,7 +572,7 @@ pub fn parse_js_name(name: &str) -> JsName {
 }
 
 /// Parse a JSX name from a string.
-pub fn parse_jsx_name(name: &str) -> JsxName {
+pub fn parse_jsx_name(name: &str) -> JsxName<'_> {
     match parse_js_name(name) {
         // `<a.b.c />`
         JsName::Member(parts) => JsxName::Member(parts),

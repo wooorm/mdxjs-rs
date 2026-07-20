@@ -192,11 +192,9 @@ impl State<'_> {
             }
             Some(JSXAttrValue::Lit(mut literal)) => {
                 // Remove `raw` so we don’t get character references in strings.
-                if let Lit::Str(string_literal) = &mut literal {
-                    string_literal.raw = None;
-                }
+                literal.raw = None;
 
-                Ok(Expr::Lit(literal))
+                Ok(Expr::Lit(Lit::Str(literal)))
             }
             Some(JSXAttrValue::JSXFragment(fragment)) => self.jsx_fragment_to_expression(fragment),
             Some(JSXAttrValue::JSXElement(element)) => self.jsx_element_to_expression(*element),

@@ -192,7 +192,7 @@ pub fn mdast_util_to_hast(mdast: &mdast::Node) -> hast::Node {
                                 if reference_index == 0 {
                                     String::new()
                                 } else {
-                                    format!("-{}", &(reference_index + 1).to_string())
+                                    format!("-{}", reference_index + 1)
                                 }
                             )),
                         ),
@@ -940,11 +940,9 @@ fn transform_paragraph(
                 index += 1;
                 continue;
             }
-            hast::Node::Text(node) => {
-                if inter_element_whitespace(&node.value) {
-                    index += 1;
-                    continue;
-                }
+            hast::Node::Text(node) if inter_element_whitespace(&node.value) => {
+                index += 1;
+                continue;
             }
             _ => {}
         }
