@@ -489,7 +489,7 @@ impl State<'_> {
                             span: DUMMY_SP,
                             ctxt: SyntaxContext::empty(),
                         };
-                        arr.body = Box::new(BlockStmtOrExpr::BlockStmt(block));
+                        *arr.body = BlockStmtOrExpr::BlockStmt(block);
                     }
                     arr.body.as_mut_block_stmt().unwrap()
                 }
@@ -577,7 +577,7 @@ impl State<'_> {
         let existing = scope.aliases.iter().find(|d| d.original == id);
 
         if let Some(alias) = existing {
-            alias.safe.to_string()
+            alias.safe.clone()
         } else {
             let name = format!("_component{}", scope.aliases.len());
             scope.aliases.push(Alias {
