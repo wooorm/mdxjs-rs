@@ -3,6 +3,32 @@ use mdxjs::{compile, JsxRuntime, Options};
 use pretty_assertions::assert_eq;
 
 #[test]
+fn url_properties() -> Result<(), markdown::message::Message> {
+    for (input, expected) in [
+        ("/img?width=80&height=40", "/img?width=80&height=40"),
+        (
+            "/é%20x?literal=%26&amp;amp;rest",
+            "/%C3%A9%20x?literal=%26&amp;rest",
+        ),
+    ] {
+        for (source, prop) in [
+            (format!("![alt]({})", input), "src"),
+            (format!("[label]({})", input), "href"),
+            (format!("![alt][id]\n\n[id]: {}", input), "src"),
+            (format!("[label][id]\n\n[id]: {}", input), "href"),
+        ] {
+            let output = compile(&source, &Options::default())?;
+            assert!(
+                output.contains(&format!("{}: \"{}\"", prop, expected)),
+                "{}",
+                output
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn simple() -> Result<(), markdown::message::Message> {
     assert_eq!(
         compile("", &Options::default())?,

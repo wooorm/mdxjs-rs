@@ -530,13 +530,26 @@ fn transform_heading(state: &mut State, node: &mdast::Node, heading: &mdast::Hea
     }))
 }
 
+/// Normalize a URL for a property value, not an HTML attribute string.
+fn normalize_url(url: &str) -> String {
+    // `sanitize` percent-encodes the URL but also HTML-escapes ampersands.
+    // Keep those literal while letting it normalize the rest of the URL.
+    let mut parts = url.split('&');
+    let mut result = sanitize(parts.next().unwrap_or_default());
+    for part in parts {
+        result.push('&');
+        result.push_str(&sanitize(part));
+    }
+    result
+}
+
 /// [`Image`][mdast::Image].
 fn transform_image(_state: &mut State, _node: &mdast::Node, image: &mdast::Image) -> Result {
     let mut properties = vec![];
 
     properties.push((
         "src".into(),
-        hast::PropertyValue::String(sanitize(&image.url)),
+        hast::PropertyValue::String(normalize_url(&image.url)),
     ));
 
     properties.push(("alt".into(), hast::PropertyValue::String(image.alt.clone())));
@@ -569,7 +582,10 @@ fn transform_image_reference(
     let (_, url, title) =
         definition.expect("expected reference to have a corresponding definition");
 
-    properties.push(("src".into(), hast::PropertyValue::String(sanitize(url))));
+    properties.push((
+        "src".into(),
+        hast::PropertyValue::String(normalize_url(url)),
+    ));
 
     properties.push((
         "alt".into(),
@@ -631,7 +647,7 @@ fn transform_link(state: &mut State, node: &mdast::Node, link: &mdast::Link) -> 
 
     properties.push((
         "href".into(),
-        hast::PropertyValue::String(sanitize(&link.url)),
+        hast::PropertyValue::String(normalize_url(&link.url)),
     ));
 
     if let Some(value) = link.title.as_ref() {
@@ -662,7 +678,10 @@ fn transform_link_reference(
     let (_, url, title) =
         definition.expect("expected reference to have a corresponding definition");
 
-    properties.push(("href".into(), hast::PropertyValue::String(sanitize(url))));
+    properties.push((
+        "href".into(),
+        hast::PropertyValue::String(normalize_url(url)),
+    ));
 
     if let Some(value) = title {
         properties.push(("title".into(), hast::PropertyValue::String(value.into())));
